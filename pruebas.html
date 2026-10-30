@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pruebas del cálculo · Pérdidas de cosecha</title>
+<style>
+  body { font: 15px/1.4 system-ui, sans-serif; max-width: 900px; margin: 0 auto; padding: 16px; color: #1c2229; }
+  h1 { font-size: 20px; color: #1b5e20; }
+  .ok { color: #2e7d32; } .mal { color: #b3261e; font-weight: 700; }
+  li { margin: 4px 0; }
+  #resumen { font-size: 18px; font-weight: 700; }
+</style>
+</head>
+<body>
+<h1>Pruebas del cálculo</h1>
+<p>Casos calculados a mano con las fórmulas de la app de App Inventor (2020) y sus correcciones.</p>
+<p id="resumen"></p>
+<ul id="lista"></ul>
+<script src="js/calculo.js"></script>
+<script>
+"use strict";
+// Esperado por fila: [granos o g/m², kg/ha, %, $]. null = no se muestra.
+const CASOS = [
+  {
+    nombre: "Soja, en granos",
+    entrada: { cultivo: "soja", modo: "granos", aroSimple: 20, aroAbajo: 80, aroArriba: 30, granos10g: 60, rinde: 3500,
+      precio: 300000, superficie: 100, tolKg: 75, coefCab: 0.7, coefCola: 0.3 },
+    filas: { pre: [20, 33, 0.943, 990000], cab: [60, 100, 2.857, 3000000], cola: [30, 50, 1.429, 1500000],
+      cos: [90, 150, 4.286, 4500000], tot: [110, 183, 5.229, 5490000] },
+    dist: { cab: 67, cola: 33 }, estado: { cos: "alto", cab: "alto", cola: "alto" },
+  },
+  {
+    nombre: "Trigo, en gramos (cabezal 50 %, cola 50 %)",
+    entrada: { cultivo: "trigo", modo: "gramos", aroSimple: 2, aroAbajo: 6, aroArriba: 5, rinde: 4000,
+      tolKg: 80, coefCab: 0.5, coefCola: 0.5 },
+    filas: { pre: [2, 20, 0.5, null], cab: [4, 40, 1.0, null], cola: [5, 50, 1.25, null],
+      cos: [9, 90, 2.25, null], tot: [11, 110, 2.75, null] },
+    dist: { cab: 44, cola: 56 }, estado: { cos: "alto", cab: "medio", cola: "alto" },
+  },
+  {
+    nombre: "Maíz, en granos (495 granos por espiga, sin aros simples)",
+    entrada: { cultivo: "maiz", modo: "granos", aroAbajo: 12, aroArriba: 20, cuadroAntes: 3, cuadroDespues: 4, hileras: 8,
+      granos10g: 33, tolKg: 150, coefCab: 0.7, coefCola: 0.3 },
+    filas: { pre: [18.5625, 56, null, null], cab: [36.75, 111, null, null], cola: [20, 61, null, null],
+      cos: [56.75, 172, null, null], tot: [75.3125, 228, null, null] },
+    dist: { cab: 65, cola: 35 }, estado: { cos: "alto", cab: "alto", cola: "alto" },
+  },
+  {
+    nombre: "Girasol, en granos (630 granos por capítulo)",
+    entrada: { cultivo: "girasol", modo: "granos", aroSimple: 5, aroAbajo: 25, aroArriba: 11, cuadroAntes: 2, cuadroDespues: 1,
+      hileras: 10, granos10g: 140, tolKg: 70, coefCab: 0.7, coefCola: 0.3 },
+    filas: { pre: [17.6, 13, null, null], cab: [26.3, 19, null, null], cola: [11, 8, null, null],
+      cos: [37.3, 27, null, null], tot: [54.9, 39, null, null] },
+    dist: { cab: 71, cola: 29 }, estado: { cos: "bajo", cab: "bajo", cola: "bajo" },
+  },
+  {
+    nombre: "Maíz, en gramos (150 g por espiga)",
+    entrada: { cultivo: "maiz", modo: "gramos", aroAbajo: 5, aroArriba: 2, cuadroAntes: 1, cuadroDespues: 2, hileras: 5 },
+    filas: { pre: [3, 30, null, null], cab: [11, 110, null, null], cola: [2, 20, null, null],
+      cos: [13, 130, null, null], tot: [16, 160, null, null] },
+    dist: { cab: 85, cola: 15 }, estado: { cos: null, cab: null, cola: null },
+  },
+  {
+    nombre: "Girasol, en gramos (45 g por capítulo: 630 × 10 / 140)",
+    entrada: { cultivo: "girasol", modo: "gramos", aroSimple: 1, aroAbajo: 3, aroArriba: 2, cuadroAntes: 2, cuadroDespues: 1, hileras: 9 },
+    filas: { pre: [2, 20, null, null], cab: [2.5, 25, null, null], cola: [2, 20, null, null],
+      cos: [4.5, 45, null, null], tot: [6.5, 65, null, null] },
+    dist: { cab: 56, cola: 44 }, estado: { cos: null, cab: null, cola: null },
+  },
+  {
+    nombre: "Pérdidas iguales a la tolerancia no la superan (150 × 0,7 = 105)",
+    entrada: { cultivo: "soja", modo: "granos", aroSimple: 0, aroAbajo: 105, aroArriba: 45, granos10g: 100,
+      tolKg: 150, coefCab: 0.7, coefCola: 0.3 },
+    filas: { pre: [0, 0, null, null], cab: [105, 105, null, null], cola: [45, 45, null, null],
+      cos: [150, 150, null, null], tot: [150, 150, null, null] },
+    dist: { cab: 70, cola: 30 }, estado: { cos: "medio", cab: "medio", cola: "medio" },
+  },
+  {
+    nombre: "Cabezal negativo: se toma 0 y se avisa",
+    entrada: { cultivo: "soja", modo: "granos", aroSimple: 30, aroAbajo: 20, aroArriba: 10, granos10g: 100 },
+    filas: { pre: [30, 30, null, null], cab: [0, 0, null, null], cola: [10, 10, null, null],
+      cos: [10, 10, null, null], tot: [40, 40, null, null] },
+    dist: { cab: 0, cola: 100 }, estado: { cos: null, cab: null, cola: null }, avisos: 1,
+  },
+];
+
+const lista = document.getElementById("lista");
+let total = 0, malos = 0;
+const cerca = (a, b) => (a == null && b == null) || (a != null && b != null && Math.abs(a - b) < 0.0015);
+function anotar(ok, texto) {
+  total++; if (!ok) malos++;
+  const li = document.createElement("li");
+  li.className = ok ? "ok" : "mal";
+  li.textContent = (ok ? "✔ " : "✘ ") + texto;
+  lista.appendChild(li);
+}
+
+for (const c of CASOS) {
+  const r = Calculo.calcular(c.entrada);
+  const errores = [];
+  if (r.faltan.length) errores.push("faltan: " + JSON.stringify(r.faltan));
+  else {
+    for (const [k, [m2, kg, pct, pesos]] of Object.entries(c.filas)) {
+      const f = r.filas[k];
+      if (!cerca(f.m2, m2)) errores.push(`${k} m² ${f.m2} ≠ ${m2}`);
+      if (f.kg !== kg) errores.push(`${k} kg ${f.kg} ≠ ${kg}`);
+      if (!cerca(f.pct, pct)) errores.push(`${k} % ${f.pct} ≠ ${pct}`);
+      if (f.pesos !== pesos) errores.push(`${k} $ ${f.pesos} ≠ ${pesos}`);
+    }
+    if (JSON.stringify(r.dist) !== JSON.stringify(c.dist)) errores.push(`distribución ${JSON.stringify(r.dist)}`);
+    if (JSON.stringify(r.estado) !== JSON.stringify(c.estado)) errores.push(`semáforo ${JSON.stringify(r.estado)}`);
+    if (r.avisos.length !== (c.avisos || 0)) errores.push(`avisos: ${r.avisos.join(" | ") || "ninguno"}`);
+  }
+  anotar(!errores.length, c.nombre + (errores.length ? " — " + errores.join("; ") : ""));
+}
+
+const txt = (fs) => fs.map((f) => f.campo + ":" + f.problema).join(", ");
+const falta = Calculo.calcular({ cultivo: "soja", modo: "granos", aroSimple: 1, aroArriba: 2, granos10g: 60 });
+anotar(txt(falta.faltan) === "aroAbajo:vacio", "Avisa los datos que faltan: " + txt(falta.faltan));
+const cero = Calculo.calcular({ cultivo: "maiz", modo: "granos", aroAbajo: 1, aroArriba: 1, cuadroAntes: 0, cuadroDespues: 0, hileras: 0, granos10g: 33 });
+anotar(txt(cero.faltan) === "hileras:cero", "No divide por cero hileras: " + txt(cero.faltan));
+const neg = Calculo.calcular({ cultivo: "soja", modo: "granos", aroSimple: -1, aroAbajo: 2, aroArriba: 2, granos10g: 60 });
+anotar(txt(neg.faltan) === "aroSimple:negativo", "Rechaza valores negativos: " + txt(neg.faltan));
+const prom = Calculo.promediar("soja", [{ aroSimple: 10, aroAbajo: 50, aroArriba: 20 }, { aroSimple: 30, aroAbajo: 70, aroArriba: 40 },
+  { aroSimple: 5, aroAbajo: null, aroArriba: 1 }]);
+anotar(prom.n === 2 && prom.aroSimple === 20 && prom.aroAbajo === 60 && prom.aroArriba === 30,
+  "Promedia las repeticiones completas: " + JSON.stringify(prom));
+const promMaiz = Calculo.promediar("maiz", [{ aroAbajo: 4, aroArriba: 2, cuadroAntes: 1, cuadroDespues: 3 }, { aroAbajo: 6, aroArriba: 4, cuadroAntes: 3, cuadroDespues: 1 }]);
+anotar(promMaiz.n === 2 && promMaiz.aroAbajo === 5 && promMaiz.cuadroAntes === 2 && !("aroSimple" in promMaiz),
+  "En maíz promedia el cuadro y no usa aros simples: " + JSON.stringify(promMaiz));
+anotar(Calculo.tolPctDesdeKg(75, 3500) === 2.1, "Tolerancia 75 kg/ha con 3500 kg/ha = 2,1 %");
+anotar(Calculo.tolKgDesdePct(2.5, 4000) === 100, "Tolerancia 2,5 % con 4000 kg/ha = 100 kg/ha");
+
+document.getElementById("resumen").textContent = malos ? `${malos} de ${total} pruebas fallaron` : `Las ${total} pruebas pasaron`;
+document.getElementById("resumen").className = malos ? "mal" : "ok";
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pérdidas de cosecha</string>
+    <string name="archivo_guardado">Archivo guardado</string>
+    <string name="archivo_error">No se pudo guardar el archivo</string>
+    <string name="sin_app">No hay una aplicación para abrirlo</string>
+</resources>

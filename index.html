@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2e7d32">
+<meta name="description" content="Pérdidas de cosecha de soja, trigo, maíz y girasol por el método de aros (INTA PRECOP). Harvest losses for soybean, wheat, corn and sunflower.">
+<title>Pérdidas de cosecha</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="iconos/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="iconos/icono-192.png">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<main>
+  <div class="titulo-app">
+    <img src="iconos/icono.svg" alt="" width="36" height="36">
+    <div><b data-t="app"></b><small data-t="subtitulo"></small></div>
+    <button class="btn-info idioma" id="btn-idioma" data-t-attr="aria-label:otroIdioma;title:otroIdioma"></button>
+    <button class="btn-info" id="btn-historial" data-t-attr="aria-label:historial;title:historial">☰</button>
+    <button class="btn-info" id="btn-ayuda" data-t-attr="aria-label:ayuda;title:ayuda">?</button>
+    <button class="btn-info" id="btn-acerca" data-t-attr="aria-label:acerca;title:acerca">i</button>
+  </div>
+
+  <div class="tarjeta">
+    <h2 data-t="ensayo"></h2>
+    <div class="fila">
+      <label class="campo"><span data-t="lote"></span>
+        <input type="text" id="lote" autocomplete="off" maxlength="60"></label>
+      <label class="campo angosto"><span data-t="fecha"></span>
+        <input type="date" id="fecha"></label>
+    </div>
+    <label class="campo"><span data-t="maquina"></span>
+      <input type="text" id="maquina" autocomplete="off" maxlength="60"></label>
+    <div class="ubicacion">
+      <button type="button" class="btn chico sec" id="btn-ubicacion" data-t="ubicacionAgregar"></button>
+      <span id="txt-ubicacion"></span>
+      <button type="button" class="enlace" id="btn-quitar-ubicacion" data-t="ubicacionQuitar" hidden></button>
+    </div>
+  </div>
+
+  <div class="tarjeta">
+    <h2 data-t="cultivo"></h2>
+    <div class="segmentos" id="cultivos" role="radiogroup" data-t-attr="aria-label:cultivo">
+      <button type="button" role="radio" data-cultivo="soja" data-t="soja"></button>
+      <button type="button" role="radio" data-cultivo="trigo" data-t="trigo"></button>
+      <button type="button" role="radio" data-cultivo="maiz" data-t="maiz"></button>
+      <button type="button" role="radio" data-cultivo="girasol" data-t="girasol"></button>
+    </div>
+    <details class="esquema">
+      <summary data-t="verEsquema"></summary>
+      <img id="img-metodo" src="img/metodo-aros.jpg" data-t-attr="alt:altEsquema">
+      <p class="ayuda" id="txt-metodo"></p>
+    </details>
+  </div>
+
+  <div class="tarjeta" id="tarjeta-mediciones">
+    <h2><span data-t="mediciones"></span> · <span id="num-rep"></span></h2>
+    <div class="alerta ok" id="guardada" hidden></div>
+    <div class="segmentos chico" id="modos" role="radiogroup">
+      <button type="button" role="radio" data-modo="granos" data-t="conteGranos"></button>
+      <button type="button" role="radio" data-modo="gramos" data-t="peseGranos"></button>
+    </div>
+    <p class="ayuda" id="txt-juntado"></p>
+
+    <div class="fila3">
+      <label class="campo" id="c-aroSimple"><span data-t="aroSimple"></span>
+        <input type="text" inputmode="decimal" id="aroSimple" autocomplete="off"></label>
+      <label class="campo"><span data-t="aroAbajo"></span>
+        <input type="text" inputmode="decimal" id="aroAbajo" autocomplete="off"></label>
+      <label class="campo"><span data-t="aroArriba"></span>
+        <input type="text" inputmode="decimal" id="aroArriba" autocomplete="off"></label>
+    </div>
+
+    <div id="bloque-cuadro" hidden>
+      <p class="ayuda" id="txt-cuadro"></p>
+      <div class="fila3">
+        <label class="campo"><span data-t="cuadroAntes"></span>
+          <input type="text" inputmode="decimal" id="cuadroAntes" autocomplete="off"></label>
+        <label class="campo"><span data-t="cuadroDespues"></span>
+          <input type="text" inputmode="decimal" id="cuadroDespues" autocomplete="off"></label>
+        <label class="campo"><span data-t="hileras"></span>
+          <input type="text" inputmode="numeric" id="hileras" autocomplete="off"></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="tarjeta">
+    <h2 data-t="parametros"></h2>
+    <div class="fila">
+      <label class="campo" id="c-granos10g"><span data-t="granos10g"></span>
+        <input type="text" inputmode="decimal" id="granos10g" autocomplete="off"></label>
+      <label class="campo"><span data-t="rinde"></span>
+        <input type="text" inputmode="decimal" id="rinde" autocomplete="off"></label>
+    </div>
+    <div class="fila">
+      <label class="campo"><span data-t="precio"></span>
+        <input type="text" inputmode="decimal" id="precio" autocomplete="off"></label>
+      <label class="campo"><span data-t="superficie"></span>
+        <input type="text" inputmode="decimal" id="superficie" autocomplete="off"></label>
+    </div>
+
+    <h3 data-t="tolerancia"></h3>
+    <div class="fila">
+      <label class="campo"><span data-t="tolKg"></span>
+        <input type="text" inputmode="decimal" id="tolKg" autocomplete="off"></label>
+      <label class="campo"><span data-t="tolPct"></span>
+        <input type="text" inputmode="decimal" id="tolPct" autocomplete="off"></label>
+    </div>
+    <h3 data-t="distribucion"></h3>
+    <div class="fila">
+      <label class="campo"><span data-t="distCab"></span>
+        <input type="text" inputmode="decimal" id="distCab" autocomplete="off"></label>
+      <label class="campo"><span data-t="distCola"></span>
+        <input type="text" inputmode="decimal" id="distCola" autocomplete="off"></label>
+    </div>
+    <p class="ayuda"><span data-t="defectosNota"></span>
+      <button type="button" class="enlace" id="btn-defecto" data-t="defectosVolver"></button></p>
+  </div>
+
+  <button class="btn ancho" id="btn-calcular" data-t="calcular"></button>
+  <div class="alerta grave" id="faltan" hidden></div>
+
+  <div class="tarjeta" id="tarjeta-resultado" hidden>
+    <h2 id="res-titulo"></h2>
+    <div id="res-rep"></div>
+    <button class="btn ancho" id="btn-guardar-rep" data-t="guardarRep"></button>
+  </div>
+
+  <div class="tarjeta" id="tarjeta-ensayo" hidden>
+    <h2 id="ens-titulo"></h2>
+    <div id="res-promedio"></div>
+    <h3 data-t="repeticiones"></h3>
+    <div class="tabla-envoltura"><table id="tabla-reps"></table></div>
+    <div class="botones">
+      <button class="btn" id="btn-compartir" data-t="compartir"></button>
+      <button class="btn sec" id="btn-pdf" data-t="pdf"></button>
+      <button class="btn sec" id="btn-csv" data-t="csv"></button>
+    </div>
+    <button class="btn sec ancho arriba" id="btn-nuevo" data-t="nuevoEnsayo"></button>
+  </div>
+</main>
+
+<div id="informe" aria-hidden="true"></div>
+
+<div class="panel" id="panel-historial" hidden>
+  <div class="panel-contenido">
+    <button class="cerrar" data-cerrar aria-label="×">×</button>
+    <h2 data-t="historial"></h2>
+    <div id="lista-ensayos"></div>
+    <div class="botones">
+      <button class="btn sec" id="btn-nuevo-2" data-t="nuevoEnsayo"></button>
+      <button class="btn sec" id="btn-csv-todo" data-t="exportarTodo"></button>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="panel-ayuda" hidden>
+  <div class="panel-contenido">
+    <button class="cerrar" data-cerrar aria-label="×">×</button>
+    <div data-idioma="es">
+      <h2>Método de medición</h2>
+      <p>La metodología recomendada para usar esta aplicación es la desarrollada por el INTA PROPECO (actualmente INTA
+        PRECOP) en los años 90.</p>
+      <p>Se construyen aros de alambre de 56 cm de diámetro. Como es el diámetro de los tanques de 200 litros que se
+        encuentran en los campos, es muy sencillo armarlos tomando a los tanques como molde. Cuatro aros suman una
+        superficie de muestreo de 1 metro cuadrado, por lo que se usan cuatro aros de alambre sencillos y cuatro forrados
+        con un paño (estos últimos pueden reemplazarse por tapas de los mismos tanques de 200 litros). Si bien en la
+        propuesta del INTA el metro cuadrado de muestreo se divide en cuatro aros, se pueden utilizar cuadros o rectángulos
+        en lugar de aros y la cantidad puede ser diferente, pero para usar esta aplicación la suma de estos deberá seguir
+        siendo un metro cuadrado.</p>
+      <p>Los aros simples se colocan en un área sin cosechar para juntar los granos que caen de las plantas por causas no
+        vinculadas al proceso de cosecha. Los aros forrados o ciegos se arrojan detrás de uno de los costados del cabezal
+        durante la cosecha del cultivo. Para arrojarlos correctamente se debe correr unos metros al costado de la
+        cosechadora de forma que los aros no solo caigan detrás del cabezal sino también antes del pasaje de la cola de la
+        cosechadora. Uno de los aros se debe arrojar debajo de la máquina.</p>
+      <p>Los granos que queden arriba de los aros forrados son pérdidas por cola. Las pérdidas por cabezal surgen de
+        restar los granos perdidos en precosecha al total de granos que se encuentran debajo de los aros forrados.</p>
+      <p>Con estas tres mediciones (granos en los aros simples, granos arriba de los aros ciegos y granos debajo de los
+        aros ciegos) se puede usar la aplicación para cultivos como <b>soja</b> o cereales de invierno como
+        <b>trigo</b>.</p>
+      <h3>Maíz y girasol</h3>
+      <p>Además de los aros, se debe marcar antes de cosechar un área para medir las espigas y capítulos caídos que la
+        cosechadora no podrá recolectar. El área debe tener el ancho del cabezal y un largo de 14,3 m si el cultivo está
+        sembrado a 70 cm entre hileras, o 19,2 m si está sembrado a 52 cm.</p>
+      <p>En esta área se cuentan y retiran todas las espigas o capítulos caídos antes de la cosecha, que se contabilizan
+        como pérdidas de precosecha. El cuadro debe marcarse de forma que coincida con una pasada de la cosechadora: una
+        vez cosechado, las espigas o capítulos que aparezcan serán pérdidas por cabezal, porque las de precosecha ya se
+        habían retirado.</p>
+      <p>Si hay plantas de maíz volcadas en el sentido de siembra, se considera que las que están a favor del avance de la
+        cosechadora no van a poder levantarse. Se cuentan esas plantas o espigas y se considera la mitad como pérdidas,
+        porque la cosechadora en una pasada las encuentra en un sentido y en la siguiente con la orientación contraria.</p>
+      <p>Como el maíz no se desgrana naturalmente, en este cultivo no se usan los aros simples para medir las pérdidas de
+        precosecha.</p>
+      <h3>Repeticiones</h3>
+      <p>Conviene repetir la medición en varios puntos del lote. Cargue cada una, toque <b>Calcular</b> y después
+        <b>Guardar repetición</b>: la app muestra el promedio del ensayo, que puede compartir, guardar en PDF o exportar a
+        CSV. Los ensayos quedan guardados en el teléfono (botón ☰).</p>
+      <h3>Cómo calcula</h3>
+      <p>Precosecha = aros simples (más, en maíz y girasol, las espigas o capítulos caídos antes de cosechar). Cabezal =
+        aros ciegos abajo − aros simples (más lo caído en el cuadro después de cosechar). Cola = aros ciegos arriba.
+        Cada espiga de maíz cuenta 495 granos (150 g) y cada capítulo de girasol 630 granos (45 g). Si los aros ciegos
+        de abajo juntaron menos que los simples, la pérdida por cabezal se toma como 0. El promedio del ensayo se
+        calcula promediando lo medido en las repeticiones.</p>
+    </div>
+    <div data-idioma="en" hidden>
+      <h2>Measuring method</h2>
+      <p>The recommended method for this app is the one developed by INTA PROPECO (now INTA PRECOP, Argentina) in the
+        1990s.</p>
+      <p>Build wire rings 56 cm in diameter. That is the diameter of the 200-liter drums found on farms, so they are easy
+        to make using a drum as a mold. Four rings add up to a sampling area of 1 square meter, so four plain wire rings
+        and four rings covered with cloth are used (the covered ones can be replaced by drum lids). Squares or rectangles
+        can be used instead of rings, and in a different number, but to use this app they must still add up to one square
+        meter.</p>
+      <p>The open rings are placed in an unharvested area to collect the grain that falls from the plants for reasons
+        unrelated to harvesting. The covered (blind) rings are thrown behind one side of the header while harvesting.
+        To throw them correctly, run a few meters beside the combine so that the rings land behind the header but before
+        the rear of the combine passes. One of the rings must be thrown under the machine.</p>
+      <p>The grain left on top of the covered rings is rear loss. Header loss is the grain under the covered rings minus
+        the pre-harvest loss.</p>
+      <p>With these three measurements (grain in the open rings, on top of the covered rings and under the covered rings)
+        the app can be used for crops such as <b>soybean</b> or winter cereals such as <b>wheat</b>.</p>
+      <h3>Corn and sunflower</h3>
+      <p>Besides the rings, mark an area before harvest to measure the fallen ears or heads that the combine will not
+        pick up. The area must be as wide as the header and 14.3 m long if the crop is sown at 70 cm between rows, or
+        19.2 m long if sown at 52 cm.</p>
+      <p>In this area, count and remove all the ears or heads fallen before harvest; they are pre-harvest losses. The
+        plot must match one pass of the combine: after harvesting, the ears or heads found there are header losses,
+        because the pre-harvest ones had already been removed.</p>
+      <p>If corn plants are lodged along the sowing direction, those leaning with the combine's travel are considered
+        impossible to pick up. Count those plants or ears and take half of them as losses, because the combine meets
+        them in one direction on one pass and in the opposite direction on the next.</p>
+      <p>Since corn does not shatter naturally, open rings are not used to measure pre-harvest losses in this crop.</p>
+      <h3>Repetitions</h3>
+      <p>It is best to repeat the measurement at several points in the field. Enter each one, tap <b>Calculate</b> and
+        then <b>Save repetition</b>: the app shows the trial average, which you can share, save as PDF or export to CSV.
+        Trials are saved on the phone (☰ button).</p>
+      <h3>How it calculates</h3>
+      <p>Pre-harvest = open rings (plus, in corn and sunflower, the ears or heads fallen before harvest). Header =
+        covered rings under − open rings (plus what fell in the plot after harvest). Rear = covered rings on top. Each
+        corn ear counts 495 grains (150 g) and each sunflower head 630 grains (45 g). If the covered rings under
+        collected less than the open rings, header loss is taken as 0. The trial average is computed by averaging what
+        was measured in the repetitions.</p>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="panel-acerca" hidden>
+  <div class="panel-contenido">
+    <button class="cerrar" data-cerrar aria-label="×">×</button>
+    <h2 data-t="app"></h2>
+    <p id="version"></p>
+    <label class="campo"><span data-t="idioma"></span>
+      <select id="idioma"><option value="es">Español</option><option value="en">English</option></select></label>
+    <p data-t="autores"></p>
+    <p data-t="licencia"></p>
+    <p><span data-t="sinConexion"></span>
+      <a href="privacidad.html" id="link-privacidad" target="_blank" rel="noopener" data-t="privacidad"></a>.</p>
+    <p><span data-t="codigo"></span> <a href="https://github.com/jmvgap/perdidas" target="_blank" rel="noopener">github.com/jmvgap/perdidas</a></p>
+  </div>
+</div>
+
+<script src="js/i18n.js"></script>
+<script src="js/calculo.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

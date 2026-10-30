@@ -1,0 +1,7 @@
+android/app/build/
+android/.gradle/
+android/build/
+android/app/src/main/assets/
+*.jks
+KEYSTORE_BASE64.txt
+LEEME_secretos.txt

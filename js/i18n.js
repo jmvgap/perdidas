@@ -1,0 +1,260 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Pérdidas de cosecha · © 2026 Juan Manuel Vázquez
+// Textos de la interfaz en español e inglés. En el HTML, data-t="clave" pone el texto
+// del elemento y data-t-attr="atributo:clave" un atributo; los bloques largos (ayuda)
+// están escritos en los dos idiomas con data-idioma.
+"use strict";
+
+const TEXTOS = {
+  es: {
+    app: "Pérdidas de cosecha",
+    subtitulo: "Método de aros · INTA PRECOP",
+    ayuda: "Cómo medir",
+    acerca: "Acerca de",
+    historial: "Ensayos guardados",
+    otroIdioma: "English",
+
+    ensayo: "Ensayo",
+    lote: "Lote",
+    maquina: "Cosechadora / operario",
+    fecha: "Fecha",
+    ubicacionAgregar: "📍 Agregar ubicación",
+    ubicacionBuscando: "Buscando ubicación…",
+    ubicacionQuitar: "Quitar",
+    ubicacionError: "No se pudo obtener la ubicación. Revise que el GPS esté prendido y que la app tenga permiso.",
+    ubicacionNoDisponible: "Este dispositivo no informa la ubicación.",
+    precision: "± {m} m",
+
+    cultivo: "Cultivo",
+    soja: "Soja", trigo: "Trigo", maiz: "Maíz", girasol: "Girasol",
+    verEsquema: "Ver dónde va cada aro",
+    altEsquema: "Esquema de la cosechadora con los aros simples y ciegos",
+    esquemaAros: "Los aros simples (blancos) van en un área sin cosechar; los ciegos (grises) se arrojan detrás del cabezal y bajo la máquina.",
+    esquemaCuadro: "Los aros ciegos se arrojan detrás del cabezal y bajo la máquina.{simples} En el cuadro (ancho del cabezal × 14,3 m a 0,70 m o 19,2 m a 0,52 m) se cuentan los {unidades} caídos antes y después de cosechar.",
+    esquemaSimples: " Los aros simples van en un área sin cosechar.",
+
+    mediciones: "Mediciones",
+    repeticionN: "repetición {n}",
+    conteGranos: "Conté granos",
+    peseGranos: "Pesé los granos (g)",
+    juntadoAros: "Lo juntado en los 4 aros de cada tipo (suman 1 m²), en {unidad}.",
+    granos: "granos", gramos: "gramos",
+    aroSimple: "Aros simples",
+    aroAbajo: "Aros ciegos (abajo)",
+    aroArriba: "Aros ciegos (arriba)",
+    caidasCuadro: "{Unidades} caídos en el cuadro de muestreo.",
+    cuadroAntes: "Antes de cosechar",
+    cuadroDespues: "Después de cosechar",
+    hileras: "Hileras del cabezal",
+    espigas: "espigas", capitulos: "capítulos",
+
+    parametros: "Parámetros",
+    granos10g: "Granos cada 10 g",
+    rinde: "Rendimiento (kg/ha)",
+    precio: "Precio del grano ($/t)",
+    superficie: "Superficie del lote (ha)",
+    tolerancia: "Tolerancia de pérdidas de cosecha",
+    tolKg: "kg/ha",
+    tolPct: "% del rendimiento",
+    distribucion: "Distribución esperada de las pérdidas",
+    distCab: "Cabezal %",
+    distCola: "Cola %",
+    defectosNota: "Los valores por defecto cambian con el cultivo.",
+    defectosVolver: "Volver a los valores por defecto",
+
+    calcular: "Calcular",
+    completar: "Complete o corrija: {lista}.",
+    faltaVacio: "{campo}",
+    faltaCero: "{campo} (mayor que 0)",
+    faltaNegativo: "{campo} (no puede ser negativo)",
+
+    perdidas: "Pérdidas",
+    repeticion: "Repetición {n}",
+    precosecha: "Precosecha", cosecha: "Cosecha", cabezal: "Cabezal", cola: "Cola", total: "Total",
+    granosM2: "granos/m²", gM2: "g/m²", kgHa: "kg/ha", pct: "%", pesos: "$",
+    reparto: "Las pérdidas de cosecha se reparten {cab} % por cabezal y {cola} % por cola.",
+    sinCosecha: "Sin pérdidas de cosecha.",
+    paraVer: " Para ver {que} complete {cuales}.",
+    elPct: "el %", losPesos: "los $", elRinde: "el rendimiento", precioSup: "el precio y la superficie",
+    y: " y ",
+    leyenda: "Cosecha, cabezal y cola:",
+    nivelBajo: "dentro de la tolerancia", nivelMedio: "más de la mitad", nivelAlto: "la supera",
+    cabezalNegativo: "Los aros ciegos de abajo juntaron menos que los simples: la pérdida por cabezal se toma como 0. Revise el conteo o repita la medición.",
+    guardarRep: "Guardar repetición",
+    repGuardada: "Repetición {n} guardada. Cargue la siguiente.",
+
+    repeticiones: "Repeticiones",
+    promedioN: "Promedio de {n} repeticiones",
+    promedio1: "Resultado de 1 repetición",
+    borrar: "Borrar",
+    compartir: "Compartir",
+    pdf: "PDF",
+    csv: "CSV",
+    nuevoEnsayo: "Nuevo ensayo",
+    copiado: "Informe copiado. Péguelo donde quiera compartirlo.",
+    confirmarBorrarRep: "¿Borrar la repetición {n}?",
+    confirmarCambio: "Este ensayo ya tiene repeticiones de otro cultivo o unidad. ¿Empezar un ensayo nuevo?",
+    confirmarBorrarEnsayo: "¿Borrar el ensayo «{nombre}» y sus repeticiones?",
+    sinLote: "Sin lote",
+
+    historialVacio: "Todavía no hay ensayos guardados.",
+    abrir: "Abrir",
+    actual: "actual",
+    exportarTodo: "Exportar todos (CSV)",
+    reps: "{n} rep.",
+
+    informe: "Informe de pérdidas de cosecha",
+    ubicacion: "Ubicación",
+    supera: "supera la tolerancia ({tol} kg/ha)",
+    masMitad: "más de la mitad de la tolerancia ({tol} kg/ha)",
+    dentro: "dentro de la tolerancia ({tol} kg/ha)",
+    enLote: "{pesos} en {ha} ha",
+    generado: "Generado con Pérdidas de cosecha · método de aros INTA PRECOP",
+
+    version: "Versión {v}",
+    autores: "Desarrollada por el equipo docente de Mecanización Agraria de la Facultad de Ciencias Agrarias y Forestales de la Universidad Nacional de La Plata.",
+    licencia: "© 2026 Juan Manuel Vázquez. Software libre bajo licencia GPL-3.0.",
+    sinConexion: "Funciona sin conexión y no envía datos a ningún lado.",
+    privacidad: "Política de privacidad",
+    codigo: "Código:",
+    idioma: "Idioma",
+  },
+  en: {
+    app: "Harvest losses",
+    subtitulo: "Ring method · INTA PRECOP",
+    ayuda: "How to measure",
+    acerca: "About",
+    historial: "Saved trials",
+    otroIdioma: "Español",
+
+    ensayo: "Trial",
+    lote: "Field",
+    maquina: "Combine / operator",
+    fecha: "Date",
+    ubicacionAgregar: "📍 Add location",
+    ubicacionBuscando: "Getting location…",
+    ubicacionQuitar: "Remove",
+    ubicacionError: "Could not get the location. Check that GPS is on and that the app has permission.",
+    ubicacionNoDisponible: "This device does not report its location.",
+    precision: "± {m} m",
+
+    cultivo: "Crop",
+    soja: "Soybean", trigo: "Wheat", maiz: "Corn", girasol: "Sunflower",
+    verEsquema: "Where each ring goes",
+    altEsquema: "Combine diagram with the open and covered rings",
+    esquemaAros: "Open rings (white) go in an unharvested area; covered rings (grey) are thrown behind the header and under the machine.",
+    esquemaCuadro: "Covered rings are thrown behind the header and under the machine.{simples} In the plot (header width × 14.3 m at 0.70 m or 19.2 m at 0.52 m) count the fallen {unidades} before and after harvesting.",
+    esquemaSimples: " Open rings go in an unharvested area.",
+
+    mediciones: "Measurements",
+    repeticionN: "repetition {n}",
+    conteGranos: "I counted grains",
+    peseGranos: "I weighed grains (g)",
+    juntadoAros: "What was collected in the 4 rings of each type (1 m² in total), in {unidad}.",
+    granos: "grains", gramos: "grams",
+    aroSimple: "Open rings",
+    aroAbajo: "Covered rings (under)",
+    aroArriba: "Covered rings (on top)",
+    caidasCuadro: "{Unidades} fallen in the sampling plot.",
+    cuadroAntes: "Before harvest",
+    cuadroDespues: "After harvest",
+    hileras: "Header rows",
+    espigas: "ears", capitulos: "heads",
+
+    parametros: "Parameters",
+    granos10g: "Grains per 10 g",
+    rinde: "Yield (kg/ha)",
+    precio: "Grain price ($/t)",
+    superficie: "Field area (ha)",
+    tolerancia: "Harvest loss tolerance",
+    tolKg: "kg/ha",
+    tolPct: "% of yield",
+    distribucion: "Expected loss distribution",
+    distCab: "Header %",
+    distCola: "Rear %",
+    defectosNota: "Default values change with the crop.",
+    defectosVolver: "Restore default values",
+
+    calcular: "Calculate",
+    completar: "Fill in or correct: {lista}.",
+    faltaVacio: "{campo}",
+    faltaCero: "{campo} (greater than 0)",
+    faltaNegativo: "{campo} (cannot be negative)",
+
+    perdidas: "Losses",
+    repeticion: "Repetition {n}",
+    precosecha: "Pre-harvest", cosecha: "Harvest", cabezal: "Header", cola: "Rear", total: "Total",
+    granosM2: "grains/m²", gM2: "g/m²", kgHa: "kg/ha", pct: "%", pesos: "$",
+    reparto: "Harvest losses are {cab} % from the header and {cola} % from the rear.",
+    sinCosecha: "No harvest losses.",
+    paraVer: " To see {que} fill in {cuales}.",
+    elPct: "the %", losPesos: "the $", elRinde: "the yield", precioSup: "the price and the area",
+    y: " and ",
+    leyenda: "Harvest, header and rear:",
+    nivelBajo: "within tolerance", nivelMedio: "over half", nivelAlto: "over tolerance",
+    cabezalNegativo: "The covered rings (under) collected less than the open rings: the header loss is taken as 0. Check the count or repeat the measurement.",
+    guardarRep: "Save repetition",
+    repGuardada: "Repetition {n} saved. Enter the next one.",
+
+    repeticiones: "Repetitions",
+    promedioN: "Average of {n} repetitions",
+    promedio1: "Result of 1 repetition",
+    borrar: "Delete",
+    compartir: "Share",
+    pdf: "PDF",
+    csv: "CSV",
+    nuevoEnsayo: "New trial",
+    copiado: "Report copied. Paste it where you want to share it.",
+    confirmarBorrarRep: "Delete repetition {n}?",
+    confirmarCambio: "This trial already has repetitions for another crop or unit. Start a new trial?",
+    confirmarBorrarEnsayo: "Delete trial “{nombre}” and its repetitions?",
+    sinLote: "No field",
+
+    historialVacio: "There are no saved trials yet.",
+    abrir: "Open",
+    actual: "current",
+    exportarTodo: "Export all (CSV)",
+    reps: "{n} rep.",
+
+    informe: "Harvest loss report",
+    ubicacion: "Location",
+    supera: "over tolerance ({tol} kg/ha)",
+    masMitad: "over half the tolerance ({tol} kg/ha)",
+    dentro: "within tolerance ({tol} kg/ha)",
+    enLote: "{pesos} in {ha} ha",
+    generado: "Generated with Harvest losses · INTA PRECOP ring method",
+
+    version: "Version {v}",
+    autores: "Developed by the Agricultural Machinery teaching team of the Faculty of Agricultural and Forest Sciences, National University of La Plata (Argentina).",
+    licencia: "© 2026 Juan Manuel Vázquez. Free software under the GPL-3.0 license.",
+    sinConexion: "Works offline and does not send data anywhere.",
+    privacidad: "Privacy policy",
+    codigo: "Source code:",
+    idioma: "Language",
+  },
+};
+
+const I18n = {
+  idioma: "es",
+  locale() { return this.idioma === "en" ? "en-US" : "es-AR"; },
+  /** Texto de una clave, con {variables} reemplazadas. */
+  t(clave, vars = {}) {
+    const s = (TEXTOS[this.idioma] && TEXTOS[this.idioma][clave]) ?? TEXTOS.es[clave] ?? clave;
+    return s.replace(/\{(\w+)\}/g, (_, k) => (vars[k] != null ? vars[k] : ""));
+  },
+  /** Aplica el idioma a los textos fijos de la página. */
+  aplicar() {
+    document.documentElement.lang = this.idioma;
+    document.title = this.t("app");
+    document.querySelectorAll("[data-t]").forEach((e) => { e.textContent = this.t(e.dataset.t); });
+    document.querySelectorAll("[data-t-attr]").forEach((e) => {
+      for (const par of e.dataset.tAttr.split(";")) {
+        const [attr, clave] = par.split(":");
+        e.setAttribute(attr, this.t(clave));
+      }
+    });
+    document.querySelectorAll("[data-idioma]").forEach((e) => { e.hidden = e.dataset.idioma !== this.idioma; });
+  },
+  /** Idioma por defecto: el del teléfono si es inglés, si no español. */
+  delSistema() { return /^en\b/i.test(navigator.language || "") ? "en" : "es"; },
+};
