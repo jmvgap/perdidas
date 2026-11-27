@@ -112,7 +112,7 @@ const TEXTOS = {
     generado: "Generado con Pérdidas de cosecha · método de aros INTA PRECOP",
 
     version: "Versión {v}",
-    autores: "Desarrollada por el equipo docente de Mecanización Agraria de la Facultad de Ciencias Agrarias y Forestales de la Universidad Nacional de La Plata.",
+    autores: "Juan Manuel Vázquez · Departamento de Tecnología, UNLu · Facultad de Ciencias Agrarias y Forestales, UNLP. Desarrollo personal, no es una app oficial de las universidades. Basada en la app original (App Inventor, 2020) del equipo docente de Mecanización Agraria, FCAyF-UNLP.",
     licencia: "© 2026 Juan Manuel Vázquez. Software libre bajo licencia GPL-3.0.",
     sinConexion: "Funciona sin conexión y no envía datos a ningún lado.",
     privacidad: "Política de privacidad",
@@ -225,7 +225,7 @@ const TEXTOS = {
     generado: "Generated with Harvest losses · INTA PRECOP ring method",
 
     version: "Version {v}",
-    autores: "Developed by the Agricultural Machinery teaching team of the Faculty of Agricultural and Forest Sciences, National University of La Plata (Argentina).",
+    autores: "Juan Manuel Vázquez · Department of Technology, UNLu · Faculty of Agricultural and Forest Sciences, UNLP (Argentina). Personal project, not an official app of the universities. Based on the original app (App Inventor, 2020) by the Agricultural Machinery teaching team, FCAyF-UNLP.",
     licencia: "© 2026 Juan Manuel Vázquez. Free software under the GPL-3.0 license.",
     sinConexion: "Works offline and does not send data anywhere.",
     privacidad: "Privacy policy",

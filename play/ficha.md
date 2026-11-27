@@ -37,7 +37,9 @@ Además:
 • Comparte el informe por WhatsApp o correo, lo guarda en PDF y exporta los datos a CSV para Excel.
 • Funciona sin conexión, en español y en inglés.
 
-Desarrollada por el equipo docente de Mecanización Agraria de la Facultad de Ciencias Agrarias y Forestales (UNLP).
+Desarrollo personal de Juan Manuel Vázquez (Departamento de Tecnología, UNLu · Facultad de Ciencias Agrarias y
+Forestales, UNLP); no es una app oficial de las universidades. Basada en la app original del equipo docente de
+Mecanización Agraria, FCAyF-UNLP.
 Software libre (GPL-3.0): github.com/jmvgap/perdidas
 
 ## English
@@ -67,8 +69,9 @@ Also:
 • Shares the report by WhatsApp or e-mail, saves it as PDF and exports the data to CSV for Excel.
 • Works offline, in Spanish and English.
 
-Developed by the Agricultural Machinery teaching team of the Faculty of Agricultural and Forest Sciences, National
-University of La Plata (Argentina). Free software (GPL-3.0): github.com/jmvgap/perdidas
+Personal project by Juan Manuel Vázquez (Department of Technology, UNLu · Faculty of Agricultural and Forest Sciences,
+UNLP, Argentina); not an official app of the universities. Based on the original app by the Agricultural Machinery
+teaching team, FCAyF-UNLP. Free software (GPL-3.0): github.com/jmvgap/perdidas
 
 ## Contenido y privacidad (formularios de Play Console)
 
